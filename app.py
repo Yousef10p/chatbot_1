@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 API_KEY = st.secrets["GROQ"]["API_KEY"]
 
 # Initialize Groq client
-llm = Groq()
+llm = Groq(api_key=API_KEY)
 
 MODEL_NAME = "llama-3.1-8b-instant"  # make sure your API key has access
 
@@ -45,7 +45,6 @@ def chat_groq(user_text):
     chat = llm.chat.completions.create(
         model=MODEL_NAME,
         messages=messages,
-        api_key=API_KEY
     )
     
     # Get model response
